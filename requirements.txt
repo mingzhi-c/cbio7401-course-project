@@ -1,0 +1,9 @@
+# Dependencies inferred from the supplied source imports.
+# Exact original training versions will be recorded with the full experiment environment.
+numpy
+scipy
+torch
+transformers
+tensorboard
+tqdm
+scikit-learn
