@@ -2,13 +2,13 @@
 
 ## Local checks
 
-The rule-tool check needs Python 3.11+, NumPy, and SciPy. Adding PyTorch enables the small CPU model check. Both checks use synthetic input. They exercise the supplied implementation without the benchmark, tokenizer, or trained weights.
+The rule-tool check needs Python 3.11+, NumPy, and SciPy. Adding PyTorch enables the small CPU model check. Both checks use synthetic input. They exercise the implementation without the benchmark, tokenizer, or trained weights.
 
-The dependency list in `requirements.txt` is derived from the source imports. It is a starting environment specification; the original H200 environment and its exact package versions were not included in the code handoff.
+The dependency list in `requirements.txt` is derived from the source imports. It is a starting environment specification; the exact package versions of the original H200 environment are not pinned.
 
 ## Full training environment
 
-The supplied training loop uses CUDA tensors, bfloat16 autocast, and a local tokenizer. The report specifies one NVIDIA H200, 20,000 steps, and a batch size of 256. Training uses the GPU and host memory to load the prepared signals and tokenized questions. Runtime and resource consumption should be measured on the target training machine.
+The training loop uses CUDA tensors, bfloat16 autocast, and a local tokenizer. The report specifies one NVIDIA H200, 20,000 steps, and a batch size of 256. Training uses the GPU and host memory to load the prepared signals and tokenized questions. Runtime and resource consumption should be measured on the target training machine.
 
 The current source expects this external working directory:
 
@@ -22,19 +22,19 @@ The current source expects this external working directory:
   runs/                   Checkpoints, TensorBoard logs, and predictions
 ```
 
-Training/test prefixes and output folders can be overridden with `train=`, `test=`, and `out=`. The tokenizer location remains `~/sleepsqa/tokenizer` in the supplied training script. Keep the tokenizer used in the experiments: the model has a 151,936-token vocabulary, and answer scoring uses the option-letter token IDs.
+Training/test prefixes and output folders can be overridden with `train=`, `test=`, and `out=`. The tokenizer location is `~/sleepsqa/tokenizer` in the training script. Keep the tokenizer used in the experiments: the model has a 151,936-token vocabulary, and answer scoring uses the option-letter token IDs.
 
-## Benchmark integration
+## Code paths
 
-The `sleepsqa/` directory currently contains an integration note. Once the benchmark contribution is merged, use:
+Scripts in both folders import each other's modules. Run them with:
 
 ```bash
 export PYTHONPATH="$PWD/sleepcot:$PWD/sleepsqa"
 ```
 
-The current imports establish these interfaces:
+The `sleepcot/` scripts use these `sleepsqa/` interfaces:
 
-| SleepCoT entry point | Companion interface |
+| SleepCoT entry point | SleepSQA interface |
 |---|---|
 | `train.py`, `check_rules.py` | `score.py`: `score(rows, predictions)` |
 | `build_rules.py` | `build_sqa.py`: `ROOT` |
@@ -61,10 +61,10 @@ Each JSONL row used by `SQA` supplies:
 | `label` | Class label used for balanced sampling |
 | `rule` | Measurements in the current `rules.measure` schema |
 
-Additional benchmark metadata should be retained for the companion scorer and dataset-specific analyses. Rule fields are `rhythm`, `power`, `slow_waves`, `spindles`, `k_complexes`, and `arousals`. The two slow-wave entries correspond to the 75 and 50 microvolt thresholds.
+Additional benchmark metadata should be retained for `sleepsqa/score.py` and dataset-specific analyses. Rule fields are `rhythm`, `power`, `slow_waves`, `spindles`, `k_complexes`, and `arousals`. The two slow-wave entries correspond to the 75 and 50 microvolt thresholds.
 
 ## Data and weights
 
 The report draws on **HMC, SHHS, DREAMS, and ISRUC**. It describes 1,349,554 training questions and 1,600 test questions. Sleep-staging evaluation uses ISRUC and DREAMS, which contribute no staging examples to training; the other tasks use held-out recordings.
 
-This repository contains the SleepCoT code and supporting documentation. The course report is submitted separately. Prepared EEG arrays, question files, tokenizers, and checkpoints are external inputs. Data acquisition, preprocessing, split construction, and the baseline setup will be documented with the SleepSQA contribution. Use each dataset's access process and terms when obtaining those inputs.
+This repository contains the SleepCoT and SleepSQA code and supporting documentation. The course report is submitted separately. Prepared EEG arrays, question files, tokenizers, and checkpoints are external inputs. Use each dataset's access process and terms when obtaining those inputs.

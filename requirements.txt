@@ -1,5 +1,4 @@
-# Dependencies inferred from the supplied source imports.
-# Exact original training versions will be recorded with the full experiment environment.
+# Dependencies inferred from the source imports. Exact training versions are not pinned.
 numpy
 scipy
 torch

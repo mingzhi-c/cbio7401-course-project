@@ -11,7 +11,7 @@ Mohamed bin Zayed University of Artificial Intelligence
 
 SleepCoT answers questions about sleep EEG by **writing signal measurements before choosing an answer**. Executable scoring rules supply the measurement targets during training; the model learns to generate those measurements from the EEG and the question at inference.
 
-The model is a 199M-parameter causal Transformer trained from scratch. Its companion benchmark, **SleepSQA**, covers sleep staging, event detection, and event timing and counting across four datasets.
+The model is a 199M-parameter causal Transformer trained from scratch. Its benchmark, **SleepSQA**, covers sleep staging, event detection, and event timing and counting across four datasets.
 
 ![SleepCoT overview: EEG and a question enter a causal Transformer, which generates rule measurements and then an answer. Rule code and expert labels provide training targets. An annotated EEG example and the seven SleepSQA tasks appear below.](assets/overview.png)
 
@@ -32,7 +32,7 @@ The report also studies **rules as input versus output supervision**, agreement 
 
 ## What is included
 
-This initial code contribution contains Mingzhi Chen's **SleepCoT model, measurement tools, training loop, and exploration and ablation scripts**. The `sleepsqa/` directory is reserved for Jierui Qu's benchmark and baseline contribution.
+The repository has two code folders: `sleepcot/` holds the **SleepCoT model, measurement tools, training loop, and exploration and ablation scripts**; `sleepsqa/` holds the **SleepSQA benchmark builders, scorer, and comparison-model baselines**.
 
 | Component | Location |
 |:--|:--|
@@ -41,7 +41,7 @@ This initial code contribution contains Mingzhi Chen's **SleepCoT model, measure
 | Training, candidate scoring, and measurement generation | [`sleepcot/train.py`](sleepcot/train.py) |
 | Rule-target construction | [`sleepcot/build_rules.py`](sleepcot/build_rules.py) |
 | Perturbations and rule exploration | [`Code guide`](docs/code-guide.md) |
-| Benchmark integration | [`sleepsqa/`](sleepsqa/README.md) |
+| Benchmark construction, scoring, and baselines | [`sleepsqa/`](sleepsqa/README.md) |
 
 ## Getting started
 
@@ -69,7 +69,7 @@ The model check covers 30, 60, and 90 s inputs, a backward pass, tied embeddings
 
 ### Run the research experiments
 
-The training scripts target **Linux with an NVIDIA CUDA GPU**. The report used one H200, bfloat16 precision, and a batch size of 256. Full training additionally requires the SleepSQA contribution, prepared signal/question files, and the original tokenizer. Follow the [setup and data contract](docs/setup.md) before running:
+The training scripts target **Linux with an NVIDIA CUDA GPU**. The report used one H200, bfloat16 precision, and a batch size of 256. Full training additionally requires prepared signal/question files and the original tokenizer. Follow the [setup and data contract](docs/setup.md) before running:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -84,14 +84,14 @@ Each run saves TensorBoard logs, answer predictions, and `model.pt`. The [experi
 
 ```text
 sleepcot/              Model, training, rule tools, and exploratory scripts
-sleepsqa/              Integration point for the benchmark contribution
+sleepsqa/              Benchmark builders, scoring, and baselines
 assets/overview.png   Method overview from the report
 docs/                 Setup, experiments, and code guide
 tools/smoke_check.py   Lightweight local checks
 .github/workflows/    Lightweight code-check workflow
 ```
 
-The ten original SleepCoT source files are preserved byte-for-byte. [`docs/source-manifest.json`](docs/source-manifest.json) records their checksums. The [code guide](docs/code-guide.md) identifies the main workflow and historical exploration scripts that use earlier rule schemas. CI is configured for syntax and rule-tool checks; full GPU experiments are run separately.
+The [code guide](docs/code-guide.md) identifies the main workflow and historical exploration scripts that use earlier rule schemas. CI is configured for syntax and rule-tool checks; full GPU experiments are run separately.
 
 ## Collaboration
 
@@ -100,10 +100,10 @@ The ten original SleepCoT source files are preserved byte-for-byte. [`docs/sourc
 | **Mingzhi Chen** | SleepCoT model; rule tools; exploration and ablation experiments |
 | **Jierui Qu** | SleepSQA benchmark; evaluation of comparison models |
 
-The source handoff records this division of work. See [CONTRIBUTING.md](CONTRIBUTING.md) for the small-PR workflow and the benchmark integration steps.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the small-PR workflow.
 
 ## Citation and reuse
 
 Project citation metadata is available in [`CITATION.bib`](CITATION.bib). Dataset names and their role in the experiments are documented in [the setup guide](docs/setup.md).
 
-A reuse license has not yet been specified for this repository. Data and third-party checkpoints retain their providers' terms; they are supplied separately. See [LICENSES.md](LICENSES.md).
+A reuse license has not yet been specified for this repository. Data and third-party checkpoints retain their providers' terms and are not included here. See [LICENSES.md](LICENSES.md).

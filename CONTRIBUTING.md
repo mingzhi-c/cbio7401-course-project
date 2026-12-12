@@ -1,6 +1,6 @@
 # Contributing
 
-SleepCoT and SleepSQA are a joint project by Mingzhi Chen and Jierui Qu. The two code folders reflect the source handoff: model and rule tools in `sleepcot/`, benchmark and comparison models in `sleepsqa/`.
+SleepCoT and SleepSQA are a joint project by Mingzhi Chen and Jierui Qu. The two code folders follow the division of work: model and rule tools in `sleepcot/`, benchmark and comparison models in `sleepsqa/`.
 
 ## Small changes, clear reviews
 
@@ -10,12 +10,10 @@ SleepCoT and SleepSQA are a joint project by Mingzhi Chen and Jierui Qu. The two
 4. Describe the change and what was actually run in a short pull request.
 5. Have the other contributor review interface or experimental changes before merging.
 
-Use ordinary descriptive commit messages such as `Add benchmark builders` or `Document training setup`. Repository access is managed by the repository owner; each collaborator submits their own contribution.
+Use ordinary descriptive commit messages such as `Add benchmark builders` or `Document training setup`. Repository access is managed by the repository owner.
 
-## Benchmark integration
+## Data and large files
 
-- Add benchmark modules under `sleepsqa/` and confirm imports for `score`, `build_sqa`, and `neurolm`.
-- Document tokenizer identity and preparation, dataset access, preprocessing, split construction, and required versions.
 - Check a small prepared example end to end before launching full training.
 - Keep raw recordings, tokenizer files, credentials, and large checkpoints outside Git.
 - Agree on a reuse license before adding a license file.

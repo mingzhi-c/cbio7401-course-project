@@ -10,9 +10,9 @@
 | `train.py` | Data loading, mixed-length sampling, measurement supervision, generation, and candidate scoring |
 | `perturb.py` | Checkpoint-based robustness comparisons with NeuroLM |
 
-The model's Python class is named `SleepQA` in the supplied implementation; SleepCoT is the project and method name. The local quick checks import `model.py` and `rules.py` directly.
+The model's Python class is named `SleepQA`; SleepCoT is the project and method name. The local quick checks import `model.py` and `rules.py` directly.
 
-## Exploration preserved from the handoff
+## Exploration scripts
 
 | File | Reading / execution notes |
 |---|---|
@@ -24,8 +24,6 @@ The model's Python class is named `SleepQA` in the supplied implementation; Slee
 
 These scripts explain the development and ablation work. The default local check uses the current `rules.py`, without importing scripts that execute data processing at module scope.
 
-## Source preservation
+## Figure and results
 
-`source-manifest.json` lists the SHA-256 of each original Python file from `sleepcot.zip`. Documentation, the local checks, and the CI workflow are additions around that snapshot. No training, measurement, or evaluation algorithm was modified during repository preparation.
-
-The overview figure is supplied by the authors; the course report is submitted separately. Numerical results in the README are taken from the report rather than from the local synthetic checks.
+The overview figure is Figure 1 of the course report, which is submitted separately. Numerical results in the README are taken from the report rather than from the local synthetic checks.
